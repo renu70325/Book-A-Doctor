@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
 import Footer from "./components/Footer";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -16,16 +17,17 @@ function App() {
     <BrowserRouter>
       <Navbar />
       <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/patient-dashboard" element={<PatientDashboard />} />
-        <Route path="/doctors" element={<DoctorList />} />
-        <Route path="/book-appointment" element={<BookAppointment />} />
-        <Route path="/doctor/:id" element={<DoctorProfile />} />
-        <Route path="/my-appointments" element={<MyAppointments />} />
-        <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
-        <Route path="/admin-dashboard" element={<AdminDashboard />} />
-      </Routes>
+  <Route path="/" element={<Home />} />
+  <Route path="/login" element={<Login />} />
+  <Route path="/register" element={<Register />} />
+  <Route path="/patient-dashboard" element={<PatientDashboard />} />
+  <Route path="/doctors" element={<DoctorList />} />
+  <Route path="/book-appointment" element={<BookAppointment />} />
+  <Route path="/doctor/:id" element={<DoctorProfile />} />
+  <Route path="/my-appointments" element={<MyAppointments />} />
+  <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
+  <Route path="/admin-dashboard" element={<AdminDashboard />} />
+</Routes>
       <Footer/>
     </BrowserRouter>
   );
