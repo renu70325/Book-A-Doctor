@@ -1,0 +1,106 @@
+.admin-dashboard{
+
+min-height:100vh;
+padding:40px;
+background:#f4f9ff;
+
+}
+
+
+
+.admin-header{
+
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+
+}
+
+
+.admin-header h1{
+
+color:#1976d2;
+
+}
+
+
+
+.stats-card{
+
+background:white;
+width:250px;
+margin:30px 0;
+padding:25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+
+}
+
+
+
+.stats-card h2{
+
+font-size:40px;
+color:#1976d2;
+
+}
+
+
+
+.admin-appointments{
+
+display:flex;
+flex-wrap:wrap;
+gap:25px;
+
+}
+
+
+
+.admin-card{
+
+background:white;
+width:300px;
+padding:25px;
+border-radius:20px;
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+
+}
+
+
+
+.admin-card h3{
+
+color:#1976d2;
+
+}
+
+
+
+.admin-card button{
+
+background:#d32f2f;
+color:white;
+
+}
+
+
+
+.admin-card button:hover{
+
+background:#b71c1c;
+
+}
+
+
+
+.empty{
+
+background:white;
+padding:25px;
+border-radius:15px;
+
+}
