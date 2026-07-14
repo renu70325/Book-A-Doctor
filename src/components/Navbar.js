@@ -1,29 +1,42 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { signOut } from "firebase/auth";
+import { auth } from "../firebase";
 import "./Navbar.css";
 
-function Navbar(){
+function Navbar() {
+  const navigate = useNavigate();
 
-return(
-<nav className="navbar">
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      alert("Logged Out Successfully");
+      navigate("/");
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
-<div className="logo">
-🏥 DocCare
-</div>
+  return (
+    <nav className="navbar">
 
-<div className="nav-links">
+      <div className="logo">
+        🏥 DocCare
+      </div>
 
-<Link to="/">Home</Link>
-<Link to="/patient-dashboard">Dashboard</Link>
-<Link to="/doctor-list">Doctors</Link>
-<Link to="/my-appointments">Appointments</Link>
-<Link to="/login">Logout</Link>
+      <div className="nav-links">
+        <Link to="/">Home</Link>
+        <Link to="/patient-dashboard">Dashboard</Link>
+        <Link to="/doctors-list">Doctors</Link>
+        <Link to="/my-appointments">Appointments</Link>
 
-</div>
+        <button className="logout-btn" onClick={handleLogout}>
+          Logout
+        </button>
+      </div>
 
-</nav>
-);
-
+    </nav>
+  );
 }
 
 export default Navbar;

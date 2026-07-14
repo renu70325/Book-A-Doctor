@@ -21,7 +21,7 @@ function App() {
   <Route path="/login" element={<Login />} />
   <Route path="/register" element={<Register />} />
   <Route path="/patient-dashboard" element={<PatientDashboard />} />
-  <Route path="/doctors" element={<DoctorList />} />
+  <Route path="/doctor-list" element={<DoctorList />} />
   <Route path="/book-appointment" element={<BookAppointment />} />
   <Route path="/doctor/:id" element={<DoctorProfile />} />
   <Route path="/my-appointments" element={<MyAppointments />} />

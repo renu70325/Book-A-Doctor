@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { db } from "../firebase";
-import { collection, getDocs } from "firebase/firestore";
+import {
+  collection,
+  getDocs,
+  updateDoc,
+  doc
+} from "firebase/firestore";
 import "./DoctorDashboard.css";
 
 function DoctorDashboard() {
@@ -31,6 +36,27 @@ function DoctorDashboard() {
     fetchAppointments();
 
   }, []);
+  const handleStatus = async (id, status) => {
+  try {
+
+    await updateDoc(doc(db, "appointments", id), {
+      status: status,
+    });
+
+    setAppointments(
+      appointments.map((appointment) =>
+        appointment.id === id
+          ? { ...appointment, status }
+          : appointment
+      )
+    );
+
+    alert(`Appointment ${status}`);
+
+  } catch (error) {
+    console.log(error);
+  }
+};
 
 
   return (
@@ -38,32 +64,31 @@ function DoctorDashboard() {
     <div className="doctor-dashboard">
 
       <div className="doctor-header">
-        <h1>👨‍⚕️ Doctor Dashboard</h1>
-        <p>Manage your patient appointments easily</p>
+        <h1>👨‍⚕️ Welcome Doctor</h1>
+
+<p>Manage appointments, review patient details, and provide better healthcare.</p>
       </div>
 
 
-      <div className="stats-container">
+      <div className="stat-card">
+  <h2>{appointments.length}</h2>
+  <p>Total Appointments</p>
+</div>
 
-        <div className="stat-card">
-          <h2>{appointments.length}</h2>
-          <p>Total Appointments</p>
-        </div>
+<div className="stat-card">
+  <h2>👨‍⚕️</h2>
+  <p>Available Today</p>
+</div>
 
+<div className="stat-card">
+  <h2>⭐ 4.9</h2>
+  <p>Doctor Rating</p>
+</div>
 
-        <div className="stat-card">
-          <h2>✔</h2>
-          <p>Available</p>
-        </div>
-
-      </div>
-
-
-
-      <h2 className="section-title">
-        📅 Appointments
-      </h2>
-
+<div className="stat-card">
+  <h2>10+</h2>
+  <p>Years Experience</p>
+</div>
 
       <div className="appointment-container">
 
@@ -79,26 +104,36 @@ function DoctorDashboard() {
 
           <div className="appointment-card" key={appointment.id}>
 
-            <h3>
-              👤 {appointment.patientName || "Patient"}
-            </h3>
+            <h3>👤 {appointment.patientName}</h3>
 
-            <p>
-              📅 Date: {appointment.date}
-            </p>
+<p>📧 {appointment.email}</p>
 
-            <p>
-              ⏰ Time: {appointment.time}
-            </p>
+<p>📞 {appointment.phone}</p>
 
+<p>👨‍⚕️ {appointment.doctorName}</p>
 
-            <button className="accept-btn">
+<p>🩺 {appointment.specialization}</p>
+
+<p>📅 {appointment.date}</p>
+
+<p>⏰ {appointment.time}</p>
+
+<p>📝 {appointment.symptoms}</p>
+
+<p className="status">
+  {appointment.status || "Pending"}
+</p>
+
+            <button className="accept-btn" onClick={() => handleStatus(appointment.id, "Accepted")}>
               Accept
             </button>
 
-            <button className="reject-btn">
-              Reject
-            </button>
+            <button
+  className="reject-btn"
+  onClick={() => handleStatus(appointment.id, "Rejected")}
+>
+  Reject
+</button>
 
           </div>
 

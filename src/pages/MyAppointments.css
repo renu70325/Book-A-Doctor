@@ -103,3 +103,39 @@ padding:30px;
 border-radius:15px;
 
 }
+.appointment-card{
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:.3s;
+}
+
+.appointment-card:hover{
+    transform:translateY(-5px);
+}
+
+.status{
+    display:inline-block;
+    margin:10px 0;
+    padding:6px 14px;
+    background:#d4edda;
+    color:green;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.appointment-card button{
+    width:100%;
+    background:#e53935;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.appointment-card button:hover{
+    background:#c62828;
+}

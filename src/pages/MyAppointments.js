@@ -111,25 +111,25 @@ function MyAppointments() {
             </div>
 
 
-            <h3>
-              {appointment.patientName}
-            </h3>
+           <h3>👤 {appointment.patientName}</h3>
 
+<p>📧 {appointment.email}</p>
 
-            <p>
-              📅 Date: {appointment.date}
-            </p>
+<p>📞 {appointment.phone}</p>
 
+<p>👨‍⚕️ Doctor: {appointment.doctorName}</p>
 
-            <p>
-              ⏰ Time: {appointment.time}
-            </p>
+<p>🩺 {appointment.specialization}</p>
 
+<p>📅 Date: {appointment.date}</p>
 
-            <span className="status">
-              Pending
-            </span>
+<p>⏰ Time: {appointment.time}</p>
 
+<p>📝 Symptoms: {appointment.symptoms}</p>
+
+<span className="status">
+  🟢 {appointment.status}
+</span>
 
 
             <button

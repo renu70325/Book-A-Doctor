@@ -1,92 +1,84 @@
-.doctor-list-page{
-
-min-height:100vh;
-padding:40px;
-background:#f4f9ff;
-
+.doctor-page{
+    min-height:100vh;
+    padding:50px 8%;
+    background:#f5fbff;
+    text-align:center;
 }
 
-
-.doctor-title{
-
-text-align:center;
-background:white;
-padding:25px;
-border-radius:20px;
-box-shadow:0 4px 15px rgba(0,0,0,0.1);
-
+.doctor-page h1{
+    color:#0f4c81;
+    font-size:40px;
+    margin-bottom:10px;
 }
 
-
-.doctor-title h1{
-
-color:#1976d2;
-
+.doctor-page p{
+    color:#666;
+    margin-bottom:30px;
 }
 
-
-
-.doctor-cards{
-
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:25px;
-margin-top:40px;
-
+.search{
+    width:60%;
+    max-width:500px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    margin-bottom:40px;
+    font-size:16px;
 }
 
-
-
+.doctor-card img{
+    width:180px;
+    height:220px;
+    object-fit:contain;
+    background:#fff;
+    padding:10px;
+    border-radius:15px;
+}
 .doctor-card{
-
-background:white;
-width:280px;
-padding:25px;
-border-radius:20px;
-text-align:center;
-box-shadow:0 4px 15px rgba(0,0,0,0.1);
-
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
 }
-
-
 
 .doctor-card:hover{
-
-transform:translateY(-5px);
-transition:0.3s;
-
+    transform:translateY(-8px);
 }
 
-
-
-.doctor-icon{
-
-font-size:50px;
-
+.doctor-card img{
+    width:180px;
+    height:220px;
+    object-fit:contain;
+    border-radius:15px;
+    margin-bottom:20px;
 }
-
-
 
 .doctor-card h2{
-
-color:#1976d2;
-
+    color:#0f4c81;
+    margin-bottom:8px;
 }
 
+.doctor-card h4{
+    color:#00a6c7;
+    margin-bottom:10px;
+}
 
+.doctor-card p{
+    margin-bottom:20px;
+}
 
 .doctor-card button{
-
-background:#1976d2;
-color:white;
-margin-top:15px;
-
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 24px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
 }
 
-
 .doctor-card button:hover{
-
-background:#0d47a1;
-
+    background:#1d4ed8;
 }

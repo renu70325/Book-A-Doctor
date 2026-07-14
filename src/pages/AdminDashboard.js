@@ -76,18 +76,29 @@ function AdminDashboard() {
 
 
 
-      <div className="stats-card">
+      <div className="stats-container">
 
-        <h2>
-          {appointments.length}
-        </h2>
+  <div className="stats-card">
+    <h2>{appointments.length}</h2>
+    <p>Total Appointments</p>
+  </div>
 
-        <p>
-          Total Appointments
-        </p>
+  <div className="stats-card">
+    <h2>6</h2>
+    <p>Total Doctors</p>
+  </div>
 
-      </div>
+  <div className="stats-card">
+    <h2>{appointments.length}</h2>
+    <p>Total Patients</p>
+  </div>
 
+  <div className="stats-card">
+    <h2>🟢</h2>
+    <p>System Active</p>
+  </div>
+
+</div>
 
 
 
@@ -117,14 +128,29 @@ function AdminDashboard() {
           >
 
 
-            <h3>
-              👤 {appointment.patientName}
-            </h3>
+            <div className="stats-container">
 
+  <div className="stats-card">
+    <h2>{appointments.length}</h2>
+    <p>Total Appointments</p>
+  </div>
 
-            <p>
-              📅 Date: {appointment.date}
-            </p>
+  <div className="stats-card">
+    <h2>6</h2>
+    <p>Total Doctors</p>
+  </div>
+
+  <div className="stats-card">
+    <h2>{appointments.length}</h2>
+    <p>Total Patients</p>
+  </div>
+
+  <div className="stats-card">
+    <h2>🟢</h2>
+    <p>System Active</p>
+  </div>
+
+</div>
 
 
             <p>
@@ -133,12 +159,12 @@ function AdminDashboard() {
 
 
 
-            <button
-            onClick={() => handleDelete(appointment.id)}
-            >
-              🗑 Delete Appointment
-            </button>
-
+           <button
+className="delete-btn"
+onClick={() => handleDelete(appointment.id)}
+>
+🗑 Delete Appointment
+</button>
 
           </div>
 

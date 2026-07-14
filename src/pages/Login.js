@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebase.js";
+import { auth } from "../firebase";
 import { useNavigate, Link } from "react-router-dom";
 import "./Login.css";
-
+import Doctor7 from "../assets/Doctor7.png";
 
 function Login() {
 
@@ -12,25 +12,19 @@ function Login() {
 
   const navigate = useNavigate();
 
-
   const handleLogin = async () => {
 
     try {
 
-      const userCredential =
-        await signInWithEmailAndPassword(
-          auth,
-          email,
-          password
-        );
+      await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
 
+      navigate("/Doctor-list");
 
-      console.log(userCredential.user);
-
-      navigate("/patient-dashboard");
-
-
-    } catch(error){
+    } catch (error) {
 
       alert(error.message);
 
@@ -38,72 +32,57 @@ function Login() {
 
   };
 
-
-
   return (
 
     <div className="login-page">
 
+      <div className="login-left">
 
-      <div className="login-card">
-
-
-        <div className="login-icon">
-          🏥
-        </div>
-
-
-        <h1>
-          Doctor Appointment System
-        </h1>
-
-
-        <p>
-          Login to book your doctor appointment
-        </p>
-
-
-
-        <input
-          type="email"
-          placeholder="Enter Email"
-          value={email}
-          onChange={(e)=>setEmail(e.target.value)}
-        />
-
-
-
-        <input
-          type="password"
-          placeholder="Enter Password"
-          value={password}
-          onChange={(e)=>setPassword(e.target.value)}
-        />
-
-
-
-        <button onClick={handleLogin}>
-          Login
-        </button>
-
-
-
-        <p>
-          New User?{" "}
-          <Link to="/register">
-            Register Here
-          </Link>
-        </p>
-
+        <img src={Doctor7} alt="Doctors" />
 
       </div>
 
+      <div className="login-right">
+
+        <div className="login-card">
+
+          <h1>Welcome Back 👋</h1>
+
+          <p>
+            Login to continue your healthcare journey.
+          </p>
+
+          <input
+            type="email"
+            placeholder="Email Address"
+            value={email}
+            onChange={(e)=>setEmail(e.target.value)}
+          />
+
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e)=>setPassword(e.target.value)}
+          />
+
+          <button onClick={handleLogin}>
+            Login
+          </button>
+
+          <p className="register-text">
+            Don't have an account?
+            <Link to="/register"> Register</Link>
+          </p>
+
+        </div>
+
+      </div>
 
     </div>
 
   );
 
 }
-
 
 export default Login;

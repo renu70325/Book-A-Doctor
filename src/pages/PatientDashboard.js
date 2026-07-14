@@ -1,98 +1,64 @@
 import React from "react";
-import { signOut } from "firebase/auth";
-import { auth } from "../firebase";
-import { useNavigate } from "react-router-dom";
 import "./PatientDashboard.css";
 
 function PatientDashboard() {
-
-  const navigate = useNavigate();
-
-  const handleLogout = async () => {
-    try {
-      await signOut(auth);
-      alert("Logout Successful");
-      navigate("/");
-    } catch (error) {
-      alert(error.message);
-    }
-  };
-
-
   return (
-
-    <div className="patient-dashboard">
+    <div className="dashboard">
 
       <div className="welcome-card">
+        <h1>👋 Welcome Back!</h1>
+        <p>Book appointments with India's best doctors.</p>
+      </div>
 
-        <h1>🏥 Patient Dashboard</h1>
+      <div className="search-box">
+        <input
+          type="text"
+          placeholder="🔍 Search doctor or specialization..."
+        />
+      </div>
 
-        <h3>
-          Welcome to Doctor Appointment System
-        </h3>
+      <div className="stats">
 
-        <p>
-          Book appointments with trusted doctors easily.
-        </p>
+        <div className="stat-card">
+          <h2>100+</h2>
+          <p>Doctors</p>
+        </div>
+
+        <div className="stat-card">
+          <h2>5000+</h2>
+          <p>Patients</p>
+        </div>
+
+        <div className="stat-card">
+          <h2>25+</h2>
+          <p>Departments</p>
+        </div>
+
+        <div className="stat-card">
+          <h2>24/7</h2>
+          <p>Support</p>
+        </div>
 
       </div>
 
+      <div className="appointment-card">
+        <h2>📅 Upcoming Appointment</h2>
 
+        <p><b>Doctor:</b> Dr. Arjun Sharma</p>
 
-      <div className="action-container">
+        <p><b>Date:</b> 15 July 2026</p>
 
+        <p><b>Time:</b> 10:30 AM</p>
 
-        <div className="action-card">
-
-          <h2>👨‍⚕️ Find Doctors</h2>
-
-          <p>
-            Search doctors by specialization
-            and view profiles.
-          </p>
-
-          <button 
-          onClick={() => navigate("/doctors")}
-          >
-            Search Doctors
-          </button>
-
-        </div>
-
-
-
-        <div className="action-card">
-
-          <h2>📅 Appointments</h2>
-
-          <p>
-            Check your booked appointments
-            and status.
-          </p>
-
-          <button 
-          onClick={() => navigate("/my-appointments")}
-          >
-            My Appointments
-          </button>
-
-        </div>
-
+        <button>View Details</button>
 
       </div>
 
-
-
-      <button 
-      className="logout-btn"
-      onClick={handleLogout}
-      >
-        Logout
-      </button>
-
+      <div className="health-tip">
+        💙 Drink at least 8 glasses of water every day and sleep for 7-8 hours.
+      </div>
 
     </div>
-
   );
 }
 
